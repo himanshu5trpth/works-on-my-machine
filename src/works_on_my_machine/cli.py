@@ -39,9 +39,10 @@ def _load_config(config_path: str | None) -> dict[str, Any]:
 
 
 def _find_demo_project() -> Path:
+    candidates = [Path.cwd() / "examples" / "broken-local-app"]
     here = Path(__file__).resolve()
-    for parent in here.parents:
-        candidate = parent / "examples" / "broken-local-app"
+    candidates.extend(parent / "examples" / "broken-local-app" for parent in here.parents)
+    for candidate in candidates:
         if candidate.is_dir():
             return candidate
     raise FileNotFoundError("Bundled demo project examples/broken-local-app not found.")

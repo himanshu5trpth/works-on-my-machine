@@ -14,10 +14,11 @@ HOST_TARGETS = {
 
 
 def find_skill_source() -> Path:
-    """Locate bundled skills/womm directory relative to package or checkout root."""
+    """Locate bundled skills/womm directory relative to cwd, package, or checkout root."""
+    candidates = [Path.cwd() / "skills" / "womm"]
     here = Path(__file__).resolve()
-    for parent in here.parents:
-        candidate = parent / "skills" / "womm"
+    candidates.extend(parent / "skills" / "womm" for parent in here.parents)
+    for candidate in candidates:
         if (candidate / "SKILL.md").is_file():
             return candidate
     raise FileNotFoundError("Could not locate bundled skills/womm/SKILL.md.")
