@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "name": "broken-local-app",
+    "ecosystems": ["python", "shell"],
+    "manifests": ["requirements.txt"],
+    "has_readme": true
+  },
+  "audit": {
+    "score": 34,
+    "tier": "Certified 'Works on My Laptop'",
+    "os_readiness": {
+      "linux": "FAIL (4 high, 1 medium)",
+      "macos": "FAIL (4 high, 1 medium)",
+      "windows": "FAIL (3 high, 2 medium)"
+    },
+    "missing_python_deps": ["pyyaml"]
+  },
+  "readme": {
+    "readme_file": "README.md",
+    "total_commands": 3,
+    "passed": 1,
+    "failed": 1,
+    "skipped": 1
+  }
+}

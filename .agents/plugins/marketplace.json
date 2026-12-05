@@ -1,0 +1,20 @@
+{
+  "name": "works-on-my-machine",
+  "interface": {
+    "displayName": "Works on My Machine"
+  },
+  "plugins": [
+    {
+      "name": "works-on-my-machine",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

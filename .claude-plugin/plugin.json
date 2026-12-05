@@ -1,0 +1,19 @@
+{
+  "name": "works-on-my-machine",
+  "version": "1.0.0",
+  "description": "Congratulations. Now make it work on everyone else's. Installs GitHub projects in isolated sandboxes, tests Windows/macOS/Linux compatibility, finds missing dependencies and hardcoded paths, tests README instructions, fixes issues safely, and generates GitHub Actions workflows (/womm).",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/works-on-my-machine",
+  "license": "MIT",
+  "keywords": [
+    "cross-platform",
+    "compatibility",
+    "sandbox",
+    "readme-testing",
+    "github-actions",
+    "developer-tools",
+    "womm"
+  ]
+}

@@ -1,0 +1,96 @@
+$ womm --version
+works-on-my-machine 1.0.0
+
+$ womm demo
+Works on My Machine (/womm)
+Congratulations. Now make it work on everyone else's.
+====================================================================
+Project:    broken-local-app (C:\Users\himan\PycharmProjects\Here I make my Skills\works-on-my-machine\gh\examples\broken-local-app)
+Ecosystems: python, shell
+Manifests:  requirements.txt
+
+Portability Score: 40/100 — Works If You Squint
+Verdict:           Depends heavily on your exact username, OS quirks, or ambient global packages.
+OS Readiness:
+  - Linux   : FAIL (3 high, 1 medium)
+  - Macos   : FAIL (3 high, 1 medium)
+  - Windows : FAIL (3 high, 2 medium)
+Missing Python deps: pyyaml
+
+Audit Findings (6):
+  [HIGH  ] WOMM-PATH-003 app.py:6 — Hardcoded Windows user path: C:\Users\alex\projects\data.csv
+           Fix: Use pathlib.Path.home() or os.path.expanduser('~') instead.
+  [MEDIUM] WOMM-PATH-004 app.py:7 — Hardcoded POSIX /tmp path: "/tmp/womm-demo-cache.txt"
+           Fix: Use tempfile.gettempdir() so Windows and custom TMPDIR work.
+  [HIGH  ] WOMM-OS-001 app.py:3 — POSIX-only module 'fcntl' imported unconditionally.
+           Fix: Guard with `if sys.platform != 'win32':` or use a cross-platform alternative.
+  [HIGH  ] WOMM-DEP-001 app.py:4 — Undeclared Python dependency 'pyyaml' (imported as 'yaml').
+           Fix: Add 'pyyaml' to requirements.txt or pyproject.toml.
+  [MEDIUM] WOMM-ENC-001 app.py:12 — Text-mode open() call omits explicit encoding='utf-8'.
+           Fix: Pass encoding='utf-8' so Windows (cp1252) does not crash on UTF-8 text.
+  [HIGH  ] WOMM-CRLF-001 run.sh:1 — Shell script uses Windows CRLF (\r\n) line endings.
+           Fix: Convert to LF and enforce `*.sh text eol=lf` in .gitattributes.
+
+Isolated Sandbox Runs:
+  [PASS] local-isolated-windows (Python 3.11.18)
+    - [PASS] create isolated venv (no-pip offline) (0.02s)
+    - [SKIP] pip install (skipped in --offline mode) (0.0s)
+    - [PASS] C:\Users\himan\AppData\Local\Temp\womm-sandbox-ivupi619\venv\Scripts\python.exe -m compileall -q . (0.2s)
+    - [PASS] C:\Users\himan\AppData\Local\Temp\womm-sandbox-ivupi619\venv\Scripts\python.exe -m unittest discover -s tests -v (0.2s)
+
+README Verification (README.md):
+  README reality check: 1 passed, 1 failed, 1 skipped. New users would have opened an issue by step 2.
+  [SKIP] L8: pip install -r requirements.txt — Skipped network install command in --offline mode
+  [PASS] L9: python cli.py --help
+  [FAIL] L10: python cli.py --launch-rockets — Exited with code 2
+
+Auto-Fix (DRY-RUN PREVIEW): 4 file(s)
+  - requirements.txt: Declare missing Python dependencies: pyyaml
+  - app.py: Add explicit encoding='utf-8' to text-mode open() calls; Replace hardcoded /tmp/ literals with tempfile.gettempdir()
+  - .gitattributes: Create .gitattributes to enforce LF for shell scripts
+  - run.sh: Normalize CRLF (\r\n) line endings to LF (\n)
+
+GitHub Actions Workflow (preview): .github/workflows/womm-compatibility.yml
+  Matrix: ubuntu-latest, macos-latest, windows-latest
+
+$ womm ci-gen examples/broken-local-app --dry-run
+name: WOMM Cross-OS Compatibility
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compatibility-matrix:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies in fresh environment
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verify Python syntax and tests
+        shell: bash
+        run: |
+          python -m compileall -q .
+          python -m unittest discover -s tests -v
+
+      - name: Verify README presence and line endings
+        shell: bash
+        run: |
+          test -f README.md || echo 'Warning: README.md not found'

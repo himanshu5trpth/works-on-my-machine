@@ -1,0 +1,17 @@
+{
+  "name": "works-on-my-machine-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Congratulations. Now make it work on everyone else's. Cross-OS compatibility auditor, isolated sandbox runner, README verifier, safe fixer, and GitHub Actions workflow generator (/womm).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "works-on-my-machine",
+      "source": "./",
+      "description": "Cross-OS compatibility auditor, isolated sandbox runner, README verifier, safe fixer, and GitHub Actions workflow generator (/womm)."
+    }
+  ]
+}

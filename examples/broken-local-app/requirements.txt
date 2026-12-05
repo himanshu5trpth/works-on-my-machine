@@ -1,0 +1,2 @@
+# Deliberately incomplete requirements file (missing pyyaml)
+requests>=2.31.0

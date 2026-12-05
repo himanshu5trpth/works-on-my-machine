@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "works-on-my-machine"
+version = "1.0.0"
+description = "Congratulations. Now make it work on everyone else's. Cross-OS compatibility auditor, isolated sandbox runner, README verifier, safe fixer, and GitHub Actions generator (/womm)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Himanshu Tripathi"}
+]
+keywords = [
+  "cross-platform",
+  "compatibility",
+  "sandbox",
+  "readme-testing",
+  "github-actions",
+  "developer-tools",
+  "cli"
+]
+dependencies = []
+
+[project.scripts]
+womm = "works_on_my_machine.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/himanshu5trpth/works-on-my-machine"
+Repository = "https://github.com/himanshu5trpth/works-on-my-machine"
+Issues = "https://github.com/himanshu5trpth/works-on-my-machine/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

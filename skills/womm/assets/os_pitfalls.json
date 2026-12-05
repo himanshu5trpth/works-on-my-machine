@@ -1,0 +1,17 @@
+{
+  "rules": [
+    {"id": "WOMM-PATH-001", "severity": "high", "summary": "Hardcoded macOS /Users/... path", "autofix": false},
+    {"id": "WOMM-PATH-002", "severity": "high", "summary": "Hardcoded Linux /home/... path", "autofix": false},
+    {"id": "WOMM-PATH-003", "severity": "high", "summary": "Hardcoded Windows C:\\Users\\... path", "autofix": false},
+    {"id": "WOMM-PATH-004", "severity": "medium", "summary": "Hardcoded POSIX /tmp/... literal", "autofix": true},
+    {"id": "WOMM-DEP-001", "severity": "high", "summary": "Undeclared Python import missing from manifest", "autofix": true},
+    {"id": "WOMM-DEP-002", "severity": "high", "summary": "Undeclared Node.js import missing from package.json", "autofix": false},
+    {"id": "WOMM-OS-001", "severity": "high", "summary": "Unconditional POSIX-only Python stdlib import", "autofix": false},
+    {"id": "WOMM-OS-002", "severity": "high", "summary": "Unconditional Windows-only Python import", "autofix": false},
+    {"id": "WOMM-OS-003", "severity": "high", "summary": "POSIX-only os.fork/getuid/chown call", "autofix": false},
+    {"id": "WOMM-OS-004", "severity": "medium", "summary": "Embedded POSIX shell command (rm -rf, chmod +x, export)", "autofix": false},
+    {"id": "WOMM-ENC-001", "severity": "medium", "summary": "Text-mode open() without explicit encoding='utf-8'", "autofix": true},
+    {"id": "WOMM-CRLF-001", "severity": "high", "summary": "Shell script with Windows CRLF line endings", "autofix": true},
+    {"id": "WOMM-CASE-001", "severity": "high", "summary": "Case-only filename collision between files", "autofix": false}
+  ]
+}
